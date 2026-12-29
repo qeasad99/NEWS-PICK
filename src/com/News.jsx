@@ -5,15 +5,23 @@ function News() {
     // console.log(API_KEY)
     const [newsList, setNewsList] = useState([]);
     const news = async (category) => {
-        const url = `/api/news?category=${category}`;
+        try {
+            const url = `/api/news?category=${category}`;
 
-        const res = await fetch(url);
+            const res = await fetch(url);
+            const data = await res.json();
 
-        const data = await res.json();
-
-        setNewsList(data.articles);
+            if (res.ok && data.articles) {
+                setNewsList(data.articles);
+            } else {
+                console.log("뉴스 불러오기 실패:", data);
+                setNewsList([]);
+            }
+        } catch (error) {
+            console.log("오류 발생:", error);
+            setNewsList([]);
+        }
     };
-
 
     useEffect(() => {
         news("general");
