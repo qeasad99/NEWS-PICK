@@ -4,21 +4,15 @@ function News() {
     const API_KEY = import.meta.env.VITE_APIKEY;
     // console.log(API_KEY)
     const [newsList, setNewsList] = useState([]);
-    const [search, setSearch] = useState("");
     const news = async (category) => {
+        const url = `/api/news?category=${category}`;
 
-        const response = await fetch(`https://gnews.io/api/v4/top-headlines?category=${category}&lang=ko&apikey=${API_KEY}`)
+        const res = await fetch(url);
 
-        const data = await response.json();
-        // console.log(data);
-        // setNewsList(data.articles);
-        if (response.ok) {
-            setNewsList(data.articles || []);
-        } else {
-            console.log("API 오류:", data.errors);
-        }
+        const data = await res.json();
 
-    }
+        setNewsList(data.articles);
+    };
 
 
     useEffect(() => {
